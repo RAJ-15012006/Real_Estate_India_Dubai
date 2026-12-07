@@ -1,0 +1,187 @@
+================================================================================
+RAJ ASSOCIATES — AI REAL ESTATE TRANSACTION AGENT (INDIA & UAE)
+Made by Raj
+Contact: +91 8591296816 | rajkumar20053773@gmail.com
+GitHub: https://github.com/RAJ-15012006/Real_Estate_India_Dubai
+================================================================================
+
+1. OVERVIEW & WHAT PROBLEM IT SOLVES
+--------------------------------------------------------------------------------
+RAJ ASSOCIATES is an AI-powered, broker-free real estate marketplace and
+transaction coordination platform operating across India (INR ₹) and the UAE /
+Dubai (AED).
+
+Traditional property search requires home seekers to browse multiple portals,
+call multiple brokers, repeat their requirements, schedule fragmented visits,
+negotiate manually, and pay 1-month rent or 2%–5% brokerage commissions.
+
+RAJ ASSOCIATES replaces unnecessary middlemen with an intelligent AI Property
+Assistant that serves as the first point of contact—handling natural-language
+discovery, grounded side-by-side comparisons, consent-gated owner outreach,
+structured price negotiation, visit scheduling, and transparent coordination fees.
+
+
+2. SIX SPECIALIZED AI AGENTS UNDER ONE ORCHESTRATOR
+--------------------------------------------------------------------------------
+1. Property Search Agent
+   - Understands plain-language requests (e.g., "2BHK in Powai under ₹45,000
+     with gym and parking" or "1BHK in Dubai Marina under AED 70,000").
+   - Queries ONLY live database listings (never invents fake properties,
+     prices, or verification badges) and ranks matches with clear reasons.
+
+2. Owner Agent
+   - Helps property owners and developers publish residential/commercial
+     listings, upload photos/videos, manage unit availability, and respond to
+     qualified leads directly.
+
+3. Negotiation Agent
+   - Facilitates structured initial offers, counteroffers, acceptances,
+     rejections, offer expiration, and human escalation.
+   - Always requests explicit user consent before sending offers and never
+     signs binding contracts or transfers money autonomously.
+
+4. Verification Agent
+   - Tracks email, phone, KYC identity, ownership document submission,
+     duplicate listing/image hash detection, suspicious price flags, and admin
+     moderation review.
+   - Never displays a "Verified" badge merely because a user uploaded a file.
+
+5. Visit Agent
+   - Coordinates in-person tours and live video walkthrough schedules directly
+     between seekers and property owners/developers.
+
+6. Transaction Agent
+   - Organizes transparent platform service fee disclosures, payment provider
+     adapters (Razorpay for India, Network International for UAE), receipts,
+     refunds, and subscriptions without holding informal escrow deposits.
+
+
+3. GEOGRAPHIC COVERAGE (INDIA & UAE)
+--------------------------------------------------------------------------------
+India (5 States / Regions — 6 Cities Initially Seeded):
+- Maharashtra — Mumbai (Andheri West, Powai, Bandra West, Lower Parel, Worli,
+  Goregaon East)
+- Maharashtra — Pune (Koregaon Park, Baner, Kharadi, Viman Nagar, Hinjewadi)
+- Gujarat     — Ahmedabad (SG Highway, Satellite, Prahlad Nagar, Bodakdev)
+- Karnataka   — Bengaluru (Indiranagar, Whitefield, Koramangala, HSR Layout,
+  Hebbal)
+- Delhi NCR   — Gurugram / Delhi / Noida (DLF Phase 4 Gurugram, Saket,
+  Vasant Kunj, Noida Sector 62)
+- Telangana   — Hyderabad (Gachibowli, Jubilee Hills, Banjara Hills, Kondapur)
+
+UAE (3 Emirates / Cities Initially Seeded):
+- Dubai     (Dubai Marina, Downtown Dubai, Business Bay, Palm Jumeirah, JLT)
+- Abu Dhabi (Al Reem Island, Saadiyat Island, Yas Island, Al Raha Beach)
+- Sharjah   (Al Majaz, Aljada, Muwaileh, Al Khan)
+
+Note: Administrators can dynamically add more cities and localities in any
+supported region from the /admin console without modifying application code.
+
+
+4. TECHNOLOGY STACK & ARCHITECTURE
+--------------------------------------------------------------------------------
+Frontend (frontend/):
+- Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS
+- Framer Motion animations, React Hook Form + Zod validation, Lucide icons
+- Installable PWA (manifest.json + sw.js), mobile one-thumb bottom navigation
+- Multilingual UI (English, Hindi, Arabic with automatic RTL layout)
+- Voice Search (Web Speech API) & interactive Price Pins / OpenStreetMap view
+
+Backend (backend/):
+- Python 3.11, FastAPI, SQLAlchemy 2.0, Alembic migrations
+- JWT Role-Based Access Control (seeker, owner, builder, admin)
+- Real-time WebSockets (/ws/conversations/{id}) + REST APIs
+- SQLite out-of-the-box for zero-setup local dev; PostgreSQL + PostGIS + Redis
+  configured via docker-compose.yml for production
+
+Database Entities (25 tables):
+users, user_profiles, organizations, properties, property_images,
+property_amenities, property_verifications, saved_properties,
+search_preferences, conversations, messages, negotiation_offers,
+property_visits, transactions, commissions, payments, subscriptions,
+notifications, reports, audit_logs, country_configs, cities, commission_rules,
+agent_sessions, agent_turns.
+
+
+5. ALL PAGES & PORTALS (22 ROUTES)
+--------------------------------------------------------------------------------
+- /                      Home page (India/UAE switch, NL prompt, 6 AI Agents)
+- /search                Property search with Price Pins & Street Map (OSM)
+- /properties/[id]       Property details, verification breakdown, offer & visit
+- /compare               Side-by-side AI comparison of 2-5 listings + trade-offs
+- /agent                 Full-screen AI Assistant + WhatsApp Bot Simulator
+- /auth/login            Email/Password, Phone OTP (+91/+971), Dev Role Demo
+- /auth/register         Registration for Seekers, Owners & Builders (Zod)
+- /dashboard             Seeker dashboard with Personalized AI Picks
+- /saved                 Saved properties shortlist
+- /owner                 Owner dashboard & analytics
+- /owner/listings        Manage, pause, publish, edit, or remove listings
+- /properties/new        Add listing with live preview, media & KYC vault upload
+- /properties/[id]/edit  Edit existing property listing
+- /builder               Builder / Developer organization & project inventory
+- /messages              Real-time direct chat (contact info masked till consent)
+- /negotiations          Offer & counteroffer history, accept/reject/escalate
+- /visits                In-person & live video visit scheduling
+- /notifications         In-app notifications & personalized property alerts
+- /payments              Transparent fees, checkout, receipts & Earnings Calc
+- /admin                 Verification queue, fraud reports, dynamic cities, users
+- /legal                 Privacy policy, terms, compliance & verification notice
+
+
+6. AI ENGINE OPTIONS (NO API KEY REQUIRED + OLLAMA SUPPORT)
+--------------------------------------------------------------------------------
+- Default (LLM_PROVIDER=local): Runs 100% locally with zero API keys using
+  deterministic NLP query extraction, semantic keyword scoring, and grounded
+  database search.
+- Free Local LLM (LLM_PROVIDER=ollama): Point OLLAMA_BASE_URL (default
+  http://localhost:11434) and OLLAMA_MODEL (e.g., llama3.2) to run with a local
+  open-source LLM. Automatically falls back to Local Grounded AI if offline.
+- Cloud LLM (LLM_PROVIDER=openai): Optional OPENAI_API_KEY configuration.
+
+
+7. SECURITY & PRIVACY PROTECTIONS
+--------------------------------------------------------------------------------
+- Zero hardcoded secrets or passwords in source code or git history.
+- Runtime ephemeral JWT secret generated automatically in local dev when
+  JWT_SECRET env var is not provided.
+- Protected KYC/ownership documents stored in private_vault/ (never exposed in
+  public listing URLs; downloadable only by authenticated admin users).
+- Personal contact details (phone/email) remain masked in conversations until
+  both parties authorize disclosure.
+
+
+8. BUSINESS MODEL & ILLUSTRATIVE EARNINGS CALCULATOR (/payments)
+--------------------------------------------------------------------------------
+Configurable country-specific rules (adjustable by Admin without code changes):
+- India Rental Coordination Fee: ₹499 flat (replaces 1-month brokerage)
+- UAE Rental Coordination Fee: AED 25 flat (replaces 5% broker commission)
+- Purchase Facilitation Fee: 0.25% configurable fee
+- Owner Premium Subscription: ₹1,499/mo (India) | AED 149/mo (UAE)
+- Builder / Developer Plan: ₹14,999/mo (India) | AED 1,299/mo (UAE)
+
+Illustrative Revenue Example (500 monthly rental transactions in India):
+- 500 rental deals x ₹499 = ₹2,49,500 / month (₹29,94,000 / year annualized)
+- Plus Owner & Builder subscriptions (interactive calculator on /payments).
+  Note: Figures represent illustrative gross revenue before customer
+  acquisition, payment gateway charges, support, and refunds.
+
+
+9. QUICK START & VERIFICATION STATUS
+--------------------------------------------------------------------------------
+Run Locally:
+  Terminal 1 (Backend on :8000):
+    cd backend && python3 -m uvicorn app.main:app --reload --port 8000
+
+  Terminal 2 (Frontend on :3000):
+    cd frontend && npm run dev
+
+Verified Checks:
+- Backend pytest suite (backend/tests/test_api.py): 8/8 tests passing.
+- Frontend TypeScript & Next.js build (npx tsc --noEmit && npm run build):
+  Exit 0, 22/22 routes compiled cleanly.
+- Live browser verification on http://localhost:3000:
+  Confirmed RAJ ASSOCIATES branding, Six AI Agents section, footer contact
+  (+91 8591296816 / rajkumar20053773@gmail.com), AI Property Assistant live
+  matching, Interactive Startup Earnings Calculator on /payments, and demo
+  login flows into /dashboard and /admin with zero console or 4xx/5xx errors.
+================================================================================

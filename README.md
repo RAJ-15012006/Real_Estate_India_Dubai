@@ -3,6 +3,8 @@
 **Made by Raj** | Contact: `+91 8591296816` | `rajkumar20053773@gmail.com`  
 **Positioning:** *"Your AI Real Estate Transaction Agent. No Unnecessary Brokers."*
 
+> For a full plain-text walkthrough of the vision, 6 AI agents, covered cities in India & Dubai/UAE, security architecture, and earnings breakdown, see [`PROJECT_EXPLANATION.txt`](./PROJECT_EXPLANATION.txt).
+
 ## Architecture
 
 - **Frontend (`frontend/`)**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, React Hook Form + Zod.
